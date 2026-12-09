@@ -1,0 +1,434 @@
+/* ============================================================
+   SMT Web Front — Design System Tokens & Utilities
+   ============================================================
+   本文件为项目设计系统的核心基底，定义了全局设计 Token 与
+   通用工具类。所有页面、组件应严格遵循此规范，禁止随意
+   引入硬编码值。如需扩展 Token，请在团队评审后统一追加。
+   ============================================================ */
+
+/* ----------------------------------------------------------
+   1. Color System (色彩系统)
+   ---------------------------------------------------------- */
+:root {
+  /* Primary — 品牌主色 */
+  --primary-color: #1e88e5;
+  --primary-dark: #1565c0;
+  --primary-light: #e3f2fd;
+
+  /* Semantic — 语义色 */
+  --success-color: #07c160;
+  --error-color: #f44336;
+  --warning-color: #ff9800;
+  --info-color: #2196f3;
+
+  /* Neutral — 中性色 */
+  --white: #ffffff;
+  --black: #000000;
+  --background-gray: #f5f5f5;
+  --divider-gray: #e0e0e0;
+  --text-primary: #333333;
+  --text-secondary: #757575;
+  --gray-500: #9e9e9e;
+
+  /* Gradient — 渐变背景色（Login 等特殊场景使用） */
+  --gradient-start: #f3ccdb;
+  --gradient-center: #e5e5f3;
+  --gradient-end: #a8d1e1;
+
+  /* Border — 边框色 */
+  --border-color: #c5e7f5a1;
+
+  /* --------------------------------------------------------
+     2. Typography (排版系统)
+     -------------------------------------------------------- */
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-base: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 32px;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+
+  /* --------------------------------------------------------
+     3. Spacing (间距系统)
+     基于 4px 栅格，确保所有间距为此基数的整数倍。
+     -------------------------------------------------------- */
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-10: 40px;
+  --spacing-12: 48px;
+  --spacing-16: 64px;
+
+  /* --------------------------------------------------------
+     4. Radius (圆角系统)
+     -------------------------------------------------------- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 25px;
+  --radius-full: 9999px;
+
+  /* --------------------------------------------------------
+     5. Shadow (阴影系统)
+     用于表达层级与悬浮状态，遵循克制原则。
+     -------------------------------------------------------- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.15);
+
+  /* --------------------------------------------------------
+     6. Transition & Easing (过渡与缓动)
+     所有交互动效应使用此规范，禁止随意编写时长。
+     -------------------------------------------------------- */
+  --transition-fast: 0.15s;
+  --transition-normal: 0.3s;
+  --transition-slow: 0.5s;
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+
+  /* --------------------------------------------------------
+     7. Icon Size (图标尺寸)
+     -------------------------------------------------------- */
+  --icon-xs: 16px;
+  --icon-sm: 20px;
+  --icon-md: 24px;
+  --icon-lg: 32px;
+  --icon-xl: 48px;
+
+  /* --------------------------------------------------------
+     8. Z-Index (层级系统)
+     用于管理全局堆叠上下文，防止层级混乱。
+     -------------------------------------------------------- */
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-modal-backdrop: 1030;
+  --z-modal: 1040;
+  --z-popover: 1060;
+  --z-tooltip: 1080;
+
+  /* --------------------------------------------------------
+     9. Opacity (透明度)
+     -------------------------------------------------------- */
+  --opacity-disabled: 0.5;
+  --opacity-placeholder: 0.5;
+  --opacity-hover: 0.85;
+
+  /* --------------------------------------------------------
+     10. Breakpoint (响应式断点)
+     -------------------------------------------------------- */
+  --breakpoint-sm: 576px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 992px;
+  --breakpoint-xl: 1200px;
+}
+
+/* ----------------------------------------------------------
+   Global Reset & Base Styles
+   ---------------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC',
+    'Microsoft YaHei', sans-serif;
+  background-color: var(--background-gray);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+}
+
+#app {
+  height: 100%;
+}
+
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: color var(--transition-fast) var(--ease-in-out);
+}
+
+a:hover {
+  color: var(--primary-dark);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  font-family: inherit;
+}
+
+input,
+textarea {
+  font-family: inherit;
+  outline: none;
+}
+
+/* ----------------------------------------------------------
+   Scrollbar (滚动条)
+   全局统一滚动条样式，保持视觉一致性。
+   ---------------------------------------------------------- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--divider-gray);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gray-500);
+}
+
+/* ----------------------------------------------------------
+   Utility Buttons (按钮工具类)
+   基于设计系统的通用按钮样式，配合 Element Plus 使用。
+   ---------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 32px;
+  border-radius: var(--radius-xl);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  transition: all var(--transition-normal) var(--ease-in-out);
+  gap: 8px;
+  border: 1px solid transparent;
+}
+
+.btn-primary {
+  background-color: var(--success-color);
+  color: var(--white);
+  border-color: #e6dcd3;
+}
+
+.btn-primary:hover {
+  background-color: #06ad56;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(7, 193, 96, 0.3);
+}
+
+.btn-secondary {
+  background-color: var(--primary-color);
+  color: var(--white);
+}
+
+.btn-secondary:hover {
+  background-color: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+}
+
+.btn-ghost:hover {
+  background-color: var(--primary-light);
+}
+
+.btn-danger {
+  background-color: var(--error-color);
+  color: var(--white);
+}
+
+.btn-danger:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-sm {
+  padding: 6px 16px;
+  font-size: var(--font-size-sm);
+}
+
+/* ----------------------------------------------------------
+   Utility Inputs (输入框工具类)
+   ---------------------------------------------------------- */
+.input {
+  width: 100%;
+  padding: 12px 16px;
+  background-color: var(--white);
+  border: 1px solid var(--divider-gray);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-size: var(--font-size-base);
+  transition: all var(--transition-normal) var(--ease-in-out);
+}
+
+.input:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.1);
+}
+
+.input::placeholder {
+  color: var(--gray-500);
+}
+
+/* ----------------------------------------------------------
+   Utility Cards (卡片工具类)
+   ---------------------------------------------------------- */
+.card {
+  background-color: var(--white);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-4);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all var(--transition-normal) var(--ease-in-out);
+}
+
+.card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* ----------------------------------------------------------
+   Utility Avatars (头像工具类)
+   ---------------------------------------------------------- */
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  background: var(--primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-color);
+  font-weight: 600;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-lg {
+  width: 64px;
+  height: 64px;
+  font-size: var(--font-size-2xl);
+}
+
+.avatar-sm {
+  width: 32px;
+  height: 32px;
+  font-size: var(--font-size-xs);
+}
+
+/* ----------------------------------------------------------
+   Utility Chips & Tags (标签工具类)
+   ---------------------------------------------------------- */
+.chip {
+  background-color: var(--white);
+  border: 1px solid #bdbdbd;
+  color: var(--text-secondary);
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.chip-selected {
+  background-color: var(--primary-light);
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+.chip:hover {
+  background-color: var(--background-gray);
+}
+
+.tag {
+  background-color: var(--primary-light);
+  color: var(--primary-color);
+  border-radius: var(--radius-sm);
+  padding: 4px 12px;
+  font-size: var(--font-size-sm);
+  display: inline-block;
+}
+
+/* ----------------------------------------------------------
+   Animations (动画)
+   所有入场与反馈动画应优先使用以下预设。
+   ---------------------------------------------------------- */
+@keyframes slideInBottom {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.slide-in-bottom {
+  animation: slideInBottom 0.3s var(--ease-out);
+}
+
+.fade-in {
+  animation: fadeIn 0.3s var(--ease-in-out);
+}
+
+/* ----------------------------------------------------------
+   Responsive Utilities (响应式工具类)
+   ---------------------------------------------------------- */
+@media (max-width: 768px) {
+  .hide-mobile {
+    display: none !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .hide-desktop {
+    display: none !important;
+  }
+}
